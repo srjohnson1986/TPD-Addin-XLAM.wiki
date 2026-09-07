@@ -1,6 +1,6 @@
 # TPD Add-in — User Guide
 
-> This page mirrors [`docs/USER_GUIDE.md`](https://github.com/srjohnson1986/TPD-Addin-XLAM/blob/main/docs/USER_GUIDE.md) in the repo. That file is the source of truth; this wiki is re-synced from it on each release.
+> **Do not edit this page in the wiki editor.** It is generated from [`docs/USER_GUIDE.md`](https://github.com/srjohnson1986/TPD-Addin-XLAM/blob/main/docs/USER_GUIDE.md) in the repo and overwritten on every release. To change the guide, edit that file (via a pull request). Hand-written wiki content belongs on its own page — see the sidebar.
 
 An Excel add-in that saves time and clicks when turning an internal Smartsheet
 export into something ready to send to an external partner: customer EQ lists,
