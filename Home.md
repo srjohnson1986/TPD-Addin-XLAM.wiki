@@ -122,7 +122,7 @@ Tabs:
 
 | Tab | What it holds |
 |---|---|
-| **EQ List** | Your default column list for the EQ List tools. |
+| **EQ List** | Your default column list for the EQ List tools, plus five behaviour checkboxes (see below). |
 | **Schedule** | Your default column list for the Schedule tools. |
 | **Split Sheets** | Your default column list **and** the default group-by column for the Split tools. |
 | **Logo** | Your header logo — **Choose image…** (PNG / JPG / GIF / BMP) or **Use built-in logo**. |
@@ -132,18 +132,25 @@ a heading row straight out of Excel — tabs and line breaks are converted to
 commas automatically when you paste or leave the field. The order you list them
 in is the order the generated columns come out (one-click paths).
 
+Each tab shows a short hint under its field as a reminder of what to type.
+
 - **Restore defaults** (per tab) resets that list to the built-in one.
 - A column list can't be left empty — if you want the built-in list, use
   **Restore defaults**. (The Split group-column field *may* be left empty.)
-- **OK** saves everything and confirms in the status bar. **Cancel**, **Esc**, or
-  the **X** discard your changes.
+- **Save** saves everything and confirms in the status bar. **Cancel**, **Esc**,
+  or the **X** discard your changes.
+- **Save & Run** saves, closes the dialog, and immediately runs the one-click
+  flow for the tab you're on — EQ List, Schedule or Split Sheets — against the
+  active sheet, so you can tweak a list and generate in one step. It's hidden on
+  the **Logo** tab (nothing to run). Both **Save** and **Save & Run** write all
+  four tabs, not just the one you're looking at.
 - The dialog reopens on whichever tab you had open last, so you don't have to
   click back to it each time.
 
 **Logo tab:** **Choose image…** or **Use built-in logo** stages a change — you see
 it in the preview and a note saying what will happen. It is applied when you click
-**OK** (along with the column changes) and used on every generated header from then
-on. Your image is copied into `%APPDATA%\TPD_Addin\`, so it survives an Excel
+**Save** (along with the column changes) and used on every generated header from
+then on. Your image is copied into `%APPDATA%\TPD_Addin\`, so it survives an Excel
 restart and a version update.
 
 Built-in column defaults, for reference:
@@ -151,6 +158,24 @@ Built-in column defaults, for reference:
 - **EQ List / Split Sheets:** `INTERNAL ID, Location, TYPE1, TYPE2, SIZE, RATING, CONNECTION TYPE, Description, Manufacturer, Model, Details`
 - **Schedule:** `Status, % Complete, Tasks, Start Date, End Date`
 - **Split group column:** `Vendor`
+
+### EQ List behaviour checkboxes
+
+On the **EQ List** tab, below the column list. They apply to **every** EQ List
+you generate — the picker *and* the one-click button:
+
+| Checkbox | Effect | Default |
+|---|---|---|
+| **Remove PARENT rows** | Drops every row marked `PARENT` in the Purchased column. | off |
+| **Add EQ Count column** | Adds the numbered **EQ COUNT** column as part of the build (same as running EQ Count afterwards). | off |
+| **Plain PARENT rows** | White fill, black un-bold text on PARENT rows, instead of the grey grouping shade. | off |
+| **Add cell borders** | The thin border around the data range. Turn off for a border-free sheet. | **on** |
+| **Add column filters** | Puts Excel's AutoFilter dropdowns on the heading row. | off |
+
+The first three read the **Purchased** column. If the sheet doesn't have one,
+those three are skipped (you get a note) and the rest of the list is still
+generated. Turning them on does **not** force Purchased into the output — it
+appears only if it's in your column list.
 
 ---
 
@@ -164,7 +189,9 @@ All of these assume the Smartsheet export is the active sheet.
 
 1. A dialog lists every column on the sheet as a checkbox. Columns from your saved
    selection are pre-ticked.
-2. Tick/untick columns, click **OK** (at least one must be ticked).
+2. Tick/untick columns, click **OK** (at least one must be ticked). **Select all**
+   / **Select none** / **Restore defaults** above the list are shortcuts —
+   *Restore defaults* re-ticks your EQ List default (or the built-in list).
 3. A new **Customer EQ List** sheet is added with:
    - only the columns you kept
    - all rows copied first, so Smartsheet's row grouping is preserved
@@ -177,6 +204,10 @@ All of these assume the Smartsheet export is the active sheet.
 The picker remembers *its own* last selection separately from the Set Defaults
 value — clicking OK here does not change your one-click default.
 
+The **EQ List behaviour checkboxes** in Set Defaults (remove PARENT rows, add EQ
+Count, plain PARENT rows, borders, column filters) apply here too — they're read
+at generate time, not stored with the picker.
+
 **One-click path — One-click → EQ List:** same result, no dialog. Columns come
 from your Set Defaults list (then the built-in list). Only the columns from that
 list that actually exist on the sheet are kept; if none match, it stops with a
@@ -187,7 +218,8 @@ the EQ List tab.
 
 The schedule twin of the EQ List tools.
 
-**Picker path — Sheet Tools → Create Customer Schedule:** column picker → new
+**Picker path — Sheet Tools → Create Customer Schedule:** column picker (with the
+same **Select all** / **Select none** / **Restore defaults** shortcuts) → new
 **Customer Schedule** sheet with the schedule title block, the date, the logo, and
 frozen panes. The **Tasks** column keeps its natural left alignment; everything
 else is centered.
@@ -202,7 +234,9 @@ Built for making per-vendor RFQs, but works on any column.
 **Picker path — Sheet Tools → Split Sheet by Column:**
 
 1. Pick the **group-by column** from the dropdown (e.g. `Vendor`).
-2. Tick the columns to copy into each split sheet.
+2. Tick the columns to copy into each split sheet. **Select all** / **Select
+   none** / **Restore defaults** above the list are shortcuts and apply to this
+   list only, not the group-by dropdown.
 3. **OK.** One new sheet is created per unique non-blank value in the group
    column, each populated with the matching rows (your columns only, in your
    chosen order), a bold frozen header row, and autofit columns.
@@ -217,8 +251,9 @@ list from the Split Sheets tab of Set Defaults.
 ### Save Each Sheet to XLSX
 
 1. **Sheet Tools → Save Each Sheet to XLSX.**
-2. A small dialog asks for text to append to each filename (optional — e.g. a
-   customer name) and whether to append today's date.
+2. A dialog asks for text to append to each filename (optional — e.g. a
+   customer name) and whether to append today's date. A **Preview** underneath
+   shows the file name the active sheet would be saved as, updating as you type.
 3. **OK.** The add-in:
    - makes a folder next to the workbook, named after the workbook file
    - saves each eligible sheet into it as `<sheet name> - <your text>.xlsx`
