@@ -23,6 +23,7 @@ from OneDrive/SharePoint in the browser are out of scope).
 - [Things that work this way on purpose](#things-that-work-this-way-on-purpose)
 - [Troubleshooting](#troubleshooting)
 - [Reporting a bug or requesting a feature](#reporting-a-bug-or-requesting-a-feature)
+- [License](#license)
 - [Glossary](#glossary)
 
 ---
@@ -91,6 +92,12 @@ Your saved defaults and logo are **not** stored in the `.xlam` — they live in 
 Windows user profile — so they carry across an update untouched.
 
 ### What's new
+
+**v2.4.4** — the project is now open source (see [License](#license)). The one
+thing you might notice in day-to-day use: when a generated sheet has cells with
+wrapped, multi-line text, the rows now grow to show all of it instead of clipping
+at the default row height. This applies to **EQ List**, **Schedule** and **Split
+Sheets**, picker and one-click. Nothing else about how the tools work has changed.
 
 **v2.4.3** — a housekeeping release. Nothing about how the tools work has changed.
 The one thing you might notice: when a one-click button finds none of your default
@@ -340,7 +347,21 @@ Open an issue on the
 - what you expected (or want) instead
 - the add-in version (shown in the corner of the **Set Defaults** dialog)
 
-Attaching the workbook you were working on helps a lot.
+Attaching the workbook you were working on helps a lot — but only if it
+contains nothing confidential, since issues on this repo are public. If it does,
+describe the layout (column headings and a few made-up rows) instead.
+
+---
+
+## License
+
+The add-in's source code is open source under the
+**[MIT License](https://github.com/srjohnson1986/TPD-Addin-XLAM/blob/main/LICENSE)** —
+you're free to use, modify and share it. The one exception is the **TPD name and
+logo artwork**, which belong to TPD and are not covered by that license. If you
+find a security problem, please report it privately as described in the
+**[security policy](https://github.com/srjohnson1986/TPD-Addin-XLAM/blob/main/SECURITY.md)**
+rather than in a public issue.
 
 ---
 
